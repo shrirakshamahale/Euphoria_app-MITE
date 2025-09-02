@@ -21,9 +21,10 @@ class _LoginScreenState extends State<LoginScreen>
   void initState() {
     super.initState();
     // Controller: 2 seconds for full cycle (color + pulse)
-    _glowController =
-        AnimationController(vsync: this, duration: const Duration(seconds: 2))
-          ..repeat(reverse: true);
+    _glowController = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 2),
+    )..repeat(reverse: true);
 
     // Glow breathing (blur radius)
     _glowAnimation = Tween<double>(begin: 20, end: 50).animate(
@@ -31,19 +32,26 @@ class _LoginScreenState extends State<LoginScreen>
     );
 
     // Color cycling (purple → pink → red → purple)
-    _colorAnimation = TweenSequence<Color?>([
-      TweenSequenceItem(
-          tween: ColorTween(begin: const Color(0xFF7F00FF), end: Colors.pink),
-          weight: 1),
-      TweenSequenceItem(
-          tween: ColorTween(begin: Colors.pink, end: const Color(0xFFFF4B2B)),
-          weight: 1),
-      TweenSequenceItem(
-          tween: ColorTween(begin: const Color(0xFFFF4B2B), end: const Color(0xFF7F00FF)),
-          weight: 1),
-    ]).animate(
-      CurvedAnimation(parent: _glowController, curve: Curves.easeInOut),
-    );
+    _colorAnimation =
+        TweenSequence<Color?>([
+          TweenSequenceItem(
+            tween: ColorTween(begin: const Color(0xFF7F00FF), end: Colors.pink),
+            weight: 1,
+          ),
+          TweenSequenceItem(
+            tween: ColorTween(begin: Colors.pink, end: const Color(0xFFFF4B2B)),
+            weight: 1,
+          ),
+          TweenSequenceItem(
+            tween: ColorTween(
+              begin: const Color(0xFFFF4B2B),
+              end: const Color(0xFF7F00FF),
+            ),
+            weight: 1,
+          ),
+        ]).animate(
+          CurvedAnimation(parent: _glowController, curve: Curves.easeInOut),
+        );
   }
 
   @override
@@ -60,11 +68,7 @@ class _LoginScreenState extends State<LoginScreen>
       body: Container(
         decoration: const BoxDecoration(
           gradient: LinearGradient(
-            colors: [
-              Color(0xFF7F00FF),
-              Color(0xFFE100FF),
-              Color(0xFFFF4B2B),
-            ],
+            colors: [Color(0xFF7F00FF), Color(0xFFE100FF), Color(0xFFFF4B2B)],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           ),
@@ -89,8 +93,7 @@ class _LoginScreenState extends State<LoginScreen>
                             borderRadius: BorderRadius.circular(30),
                             boxShadow: [
                               BoxShadow(
-                                color:
-                                    _colorAnimation.value!.withOpacity(0.8),
+                                color: _colorAnimation.value!.withOpacity(0.8),
                                 blurRadius: _glowAnimation.value,
                                 spreadRadius: 14,
                               ),
